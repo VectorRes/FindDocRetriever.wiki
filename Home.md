@@ -53,20 +53,6 @@ Financial analysts spend hours manually digging through dozens of Excel models a
 - **Embeddings:** OpenAI (`text-embedding-3-small`) or local `sentence-transformers` (`BAAI/bge-m3`)
 - **Infrastructure:** Docker + Docker Compose, Alembic migrations
 - **Testing:** pytest, with deterministic fake embeddings for CI
-
-📄 Full detail: [Technologies](Technologies)
-
-## Quick start
-
-```bash
-cp .env.example .env
-docker compose up --build
-```
-
-This starts Postgres (with `pgvector`) and the FastAPI service on `http://localhost:8000`, with interactive API docs at `/docs`.
-
-📄 Full detail: [Installation](Installation)
-
 ---
 
 ## Explore the wiki
@@ -76,15 +62,7 @@ This starts Postgres (with `pgvector`) and the FastAPI service on `http://localh
 - [Sprint Goals](Sprint-Goals) — [Sprint 1](Sprint-1) · [Sprint 2](Sprint-2) · [Sprint 3](Sprint-3) · [Sprint 4](Sprint-4)
 
 **📖 Documentation**
-- [Requirements](Requirements)
 - [Architecture](Architecture)
-- [Technologies](Technologies)
-- [Database](Database)
-- [Installation](Installation)
-
-**🛠️ Development**
-- [Technical Decisions](Technical-Decisions)
-- [Development Guide](Development-Guide)
 
 ---
 
