@@ -1,1 +1,94 @@
-Welcome to the FindDocRetriever wiki!
+# FinDoc Retriever
+
+> Ask your financial documents anything — get answers you can trust, cited to the exact source.
+
+**FinDoc Retriever** is a Retrieval-Augmented Generation (RAG) platform that lets financial analysts ask natural-language questions across their Excel workbooks and PDF reports, and get back accurate answers with an exact citation — document, sheet/cell, or page/table/note — that can be verified in seconds.
+
+---
+
+## Why this project exists
+
+Financial analysts spend hours manually digging through dozens of Excel models and PDF reports, scattered across different versions, confidentiality tiers, and systems, just to find and reconcile a single figure — and even then they can rarely be sure whether that number is the current, approved version.
+
+**FinDoc Retriever exists to close that gap: one place to ask, one trustworthy answer, always traceable back to its source.**
+
+## Product Goal
+
+> Establish FinDoc Retriever as the trusted single point of access to an organization's financial documents: a platform where financial analysts can ask questions in natural language across every Excel workbook and PDF report uploaded to the system and receive accurate, fully-cited answers — verifiable against the original source in seconds — grounded in the current approved source of truth, respecting confidentiality and access boundaries, and reachable through the tools (SharePoint, Google Drive, ERP/EPM, corporate SSO) analysts already work in every day.
+
+📄 Full detail: [Product Goal](Product-Goal)
+
+---
+
+## Project status
+
+*Snapshot as of the last sprint review — 6 of 25 user stories completed, 1 partial, 18 planned.*
+
+| Sprint | Goal | Status |
+|---|---|---|
+| Sprint 1 | Produce the initial version of the product backlog | ✅ Done |
+| Sprint 2 | Refine the Sprint 1 backlog: split epics into stories, complete acceptance criteria & scenarios | ✅ Done |
+| Sprint 3 | Build the Excel & PDF ingestion pipeline and the retrieval (RAG) engine | ✅ Done |
+| Sprint 4 | Complete the backend QA engine and ship the chat + source verification UI | 🔜 Planned |
+
+📄 Full detail: [Sprint Goals](Sprint-Goals) · [Sprint 1](Sprint-1) · [Sprint 2](Sprint-2) · [Sprint 3](Sprint-3) · [Sprint 4](Sprint-4)
+
+---
+
+## Key capabilities
+
+- 💬 **Natural-language Q&A** with an exact citation attached to every answer
+- 🔍 **Source verification panel** — open the original Excel cell or PDF page behind any figure
+- 📊 **Cross-document & cross-period comparison** with automatic discrepancy highlighting
+- 📈 **Automated financial ratios** (ROE, ROA, EBITDA margin, current ratio, and more) with full traceability
+- 🔐 **Confidentiality tiers & role-based access control** for restricted content
+- 🗂️ **Version control & source-of-truth prioritization** (ERP/EPM > approved reports > internal reports)
+- 🔗 **Corporate integrations**: SharePoint / Google Drive sync, ERP/EPM (SAP, Hyperion), SSO, and escalation notifications (Email / Teams / Slack)
+
+## Tech stack (short version)
+
+- **Backend:** Python 3.11 + FastAPI
+- **Database:** PostgreSQL 16 + **pgvector** for semantic search
+- **Ingestion:** openpyxl (Excel) · pypdf + PyMuPDF + Tesseract OCR (PDF)
+- **Embeddings:** OpenAI (`text-embedding-3-small`) or local `sentence-transformers` (`BAAI/bge-m3`)
+- **Infrastructure:** Docker + Docker Compose, Alembic migrations
+- **Testing:** pytest, with deterministic fake embeddings for CI
+
+📄 Full detail: [Technologies](Technologies)
+
+## Quick start
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+This starts Postgres (with `pgvector`) and the FastAPI service on `http://localhost:8000`, with interactive API docs at `/docs`.
+
+📄 Full detail: [Installation](Installation)
+
+---
+
+## Explore the wiki
+
+**🎯 Objectives**
+- [Product Goal](Product-Goal)
+- [Sprint Goals](Sprint-Goals) — [Sprint 1](Sprint-1) · [Sprint 2](Sprint-2) · [Sprint 3](Sprint-3) · [Sprint 4](Sprint-4)
+
+**📖 Documentation**
+- [Requirements](Requirements)
+- [Architecture](Architecture)
+- [Technologies](Technologies)
+- [Database](Database)
+- [Installation](Installation)
+
+**🛠️ Development**
+- [Technical Decisions](Technical-Decisions)
+- [Development Guide](Development-Guide)
+
+---
+
+## Repository
+
+- **GitHub:** `VectorRes/FindDocRetriever`
+- **Active branch:** `feature/excel-rag`
