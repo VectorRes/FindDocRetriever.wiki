@@ -4,7 +4,7 @@
 
 ## 🎯 Goals
 
-* [Product Goal](Product-Goal)
+* [Product Goal](Products-Goal)
 * [Sprint Goals](Sprint-Goals)
    * [Sprint 1](Sprint-1)
    * [Sprint 2](Sprint-2)
