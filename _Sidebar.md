@@ -17,5 +17,3 @@
 ## 📖 Documentation
 
 * [Architecture](Architecture)
-
-## 🛠️ Development
