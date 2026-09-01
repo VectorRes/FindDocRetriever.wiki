@@ -1,5 +1,5 @@
 # Sprint Goals
-Esta página contiene los objetivos definidos para cada Sprint del proyecto.
+This page contains the objectives defined for each Sprint of the project.
 ## Sprints
 | Sprint | Sprint Goal | Estado |
 |---|---|---|
