@@ -32,7 +32,7 @@ Financial analysts spend hours manually digging through dozens of Excel models a
 | Sprint 4 | Complete the backend QA engine and ship the chat + source verification UI | ✅ Done |
 | Sprint 5 | Enforce confidentiality-based access control and answer from the current approved document version | 🔜 Planned |
 
-📄 Full detail: [Sprint Goals](Sprint-Goals) · [Sprint 1](Sprint-1) · [Sprint 2](Sprint-2) · [Sprint 3](Sprint-3) · [Sprint 4](Sprint-4)
+📄 Full detail: [Sprint Goals](Sprint-Goals) · [Sprint 1](Sprint-1) · [Sprint 2](Sprint-2) · [Sprint 3](Sprint-3) · [Sprint 4](Sprint-4) · [Sprint 5](Sprint-5)
 
 ---
 
