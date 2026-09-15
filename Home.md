@@ -70,4 +70,3 @@ Financial analysts spend hours manually digging through dozens of Excel models a
 ## Repository
 
 - **GitHub:** `VectorRes/FindDocRetriever`
-- **Active branch:** `feature/excel-rag`
