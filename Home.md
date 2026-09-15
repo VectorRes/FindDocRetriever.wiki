@@ -60,7 +60,7 @@ Financial analysts spend hours manually digging through dozens of Excel models a
 
 **🎯 Objectives**
 - [Product Goal](Product-Goal)
-- [Sprint Goals](Sprint-Goals) — [Sprint 1](Sprint-1) · [Sprint 2](Sprint-2) · [Sprint 3](Sprint-3) · [Sprint 4](Sprint-4)
+- [Sprint Goals](Sprint-Goals) — [Sprint 1](Sprint-1) · [Sprint 2](Sprint-2) · [Sprint 3](Sprint-3) · [Sprint 4](Sprint-4) · [Sprint 5](Sprint-5)
 
 **📖 Documentation**
 - [Architecture](Architecture)
