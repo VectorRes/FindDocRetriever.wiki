@@ -49,12 +49,13 @@ Financial analysts spend hours manually digging through dozens of Excel models a
 
 ## Tech stack (short version)
 
-- **Backend:** Python 3.11 + FastAPI
-- **Database:** PostgreSQL 16 + **pgvector** for semantic search
-- **Ingestion:** openpyxl (Excel) · pypdf + PyMuPDF + Tesseract OCR (PDF)
-- **Embeddings:** OpenAI (`text-embedding-3-small`) or local `sentence-transformers` (`BAAI/bge-m3`)
+- **Backend:** Python 3.11 + FastAPI, SQLAlchemy 2.0 + Alembic
+- **Database:** PostgreSQL 16 + **pgvector** for semantic search (psycopg 3)
+- **Ingestion:** openpyxl (Excel) · pypdf + PyMuPDF + Tesseract OCR — `eng`+`spa` (PDF, with native-text/OCR fallback per page)
+- **QA orchestration:** LangGraph + LangChain (OpenAI-backed LLM)
+- **Embeddings:** OpenAI (`text-embedding-3-small`) or local `sentence-transformers` (CPU-only torch build) — switchable via `EMBEDDING_PROVIDER`
 - **Infrastructure:** Docker + Docker Compose, Alembic migrations
-- **Testing:** pytest, with deterministic fake embeddings for CI
+- **Testing:** pytest, with deterministic fake embeddings for CI (DB-dependent tests skip automatically if Postgres/pgvector isn't reachable)
 ---
 
 ## Explore the wiki
