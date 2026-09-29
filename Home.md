@@ -30,9 +30,10 @@ Financial analysts spend hours manually digging through dozens of Excel models a
 | Sprint 2 | Refine the Sprint 1 backlog: split epics into stories, complete acceptance criteria & scenarios | ✅ Done |
 | Sprint 3 | Build the Excel & PDF ingestion pipeline and the retrieval (RAG) engine | ✅ Done |
 | Sprint 4 | Complete the backend QA engine and ship the chat + source verification UI | ✅ Done |
-| Sprint 5 | Enforce confidentiality-based access control and answer from the current approved document version | 🔜 Planned |
+| Sprint 5 | Enforce confidentiality-based access control and answer from the current approved document version | ✅ Done |
+| Sprint 6 |  | 🔜 Planned |
 
-📄 Full detail: [Sprint Goals](Sprint-Goals) · [Sprint 1](Sprint-1) · [Sprint 2](Sprint-2) · [Sprint 3](Sprint-3) · [Sprint 4](Sprint-4) · [Sprint 5](Sprint-5)
+📄 Full detail: [Sprint Goals](Sprint-Goals) · [Sprint 1](Sprint-1) · [Sprint 2](Sprint-2) · [Sprint 3](Sprint-3) · [Sprint 4](Sprint-4) · [Sprint 5](Sprint-5) · [Sprint 6](Sprint-6)
 
 ---
 
