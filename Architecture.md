@@ -2,7 +2,7 @@
 
 FinDoc Retriever is a RAG (Retrieval-Augmented Generation) system for Excel and PDF financial documents. It is made up of a React frontend, a FastAPI backend, PostgreSQL + pgvector, swappable embedding providers (OpenAI or a local model) and a LangGraph/LangChain answer-generation agent, on top of document version control, confidentiality-based access control with audit logging, and persistent storage of original files.
 
-New in this revision: **relevance-scored, bilingual retrieval** with a lexical search for statement rows, a **QA pipeline with triage, clarification, confidence scoring and escalation**, **cross-document comparison** with Excel export, and a **financial ratio engine** with cited inputs.
+## Architecture diagrams
 
 ## Architecture diagrams
 
