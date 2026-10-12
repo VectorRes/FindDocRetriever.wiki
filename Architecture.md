@@ -4,8 +4,6 @@ FinDoc Retriever is a RAG (Retrieval-Augmented Generation) system for Excel and 
 
 ## Architecture diagrams
 
-## Architecture diagrams
-
 The architecture is documented in layers, from the big picture down to details. Each diagram answers one question and reads **top to bottom**.
 
 **Legend:** 🆕 new since the previous revision · 🔄 changed since the previous revision. Colors are consistent across diagrams: blue = frontend, green = API, purple = domain services, red = policies, gray = data, orange = external. Dotted arrows = calls to external systems or optional interactions.
