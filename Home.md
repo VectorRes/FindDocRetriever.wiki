@@ -51,12 +51,15 @@ Financial analysts spend hours manually digging through dozens of Excel models a
 ## Tech stack (short version)
 
 - **Backend:** Python 3.11 + FastAPI, SQLAlchemy 2.0 + Alembic
+- **Frontend:** React 18 + TypeScript, built with Vite
 - **Database:** PostgreSQL 16 + **pgvector** for semantic search (psycopg 3)
-- **Ingestion:** openpyxl (Excel) · pypdf + PyMuPDF + Tesseract OCR — `eng`+`spa` (PDF, with native-text/OCR fallback per page)
-- **QA orchestration:** LangGraph + LangChain (OpenAI-backed LLM)
+- **Ingestion:** openpyxl (Excel) · pypdf + PyMuPDF + Tesseract OCR — `eng`+`spa` (PDF, with native-text/OCR fallback per page). Financial tables in PDFs and Excel are labeled by column and period, in English and Spanish.
+- **QA orchestration:** LangGraph + LangChain (OpenAI `gpt-4o-mini`), with a triage → clarify / generate → ground-and-validate pipeline
+- **Retrieval:** cosine-similarity ranking with a relevance floor (`RETRIEVAL_MIN_SCORE`), confidentiality and version filtering applied in SQL, and bilingual (EN↔ES) multi-document search
+- **Financial analysis:** deterministic ratio engine (15 standard ratios) and cross-document comparison, with numeric verification of every figure against its cited source; Excel export with openpyxl
 - **Embeddings:** OpenAI (`text-embedding-3-small`) or local `sentence-transformers` (CPU-only torch build) — switchable via `EMBEDDING_PROVIDER`
-- **Infrastructure:** Docker + Docker Compose, Alembic migrations
-- **Testing:** pytest, with deterministic fake embeddings for CI (DB-dependent tests skip automatically if Postgres/pgvector isn't reachable)
+- **Infrastructure:** Docker + Docker Compose (`pgvector/pgvector:pg16`, Node 20 for the frontend), Alembic migrations
+- **Testing:** pytest (backend) and Vitest + Testing Library (frontend), with deterministic fake embeddings for CI (DB-dependent tests skip automatically if Postgres/pgvector isn't reachable)
 ---
 
 ## Explore the wiki
