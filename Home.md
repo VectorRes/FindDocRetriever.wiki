@@ -31,9 +31,10 @@ Financial analysts spend hours manually digging through dozens of Excel models a
 | Sprint 3 | Build the Excel & PDF ingestion pipeline and the retrieval (RAG) engine | ✅ Done |
 | Sprint 4 | Complete the backend QA engine and ship the chat + source verification UI | ✅ Done |
 | Sprint 5 | Enforce document governance: confidentiality-based access filtering and correct-version selection | ✅ Done |
-| Sprint 6 | Deliver source retrieval, ratio calculation, and cross-document comparison | 🔜 Planned |
+| Sprint 6 | Deliver source retrieval, ratio calculation, and cross-document comparison | ✅ Done |
+| Sprint 7 | Add source-tier prioritization, access audit logging, ratio trends and dashboard, and start automatic repository sync | 🔜 Planned |
 
-📄 Full detail: [Sprint Goals](Sprint-Goals) · [Sprint 1](Sprint-1) · [Sprint 2](Sprint-2) · [Sprint 3](Sprint-3) · [Sprint 4](Sprint-4) · [Sprint 5](Sprint-5) · [Sprint 6](Sprint-6)
+📄 Full detail: [Sprint Goals](Sprint-Goals) · [Sprint 1](Sprint-1) · [Sprint 2](Sprint-2) · [Sprint 3](Sprint-3) · [Sprint 4](Sprint-4) · [Sprint 5](Sprint-5) · [Sprint 6](Sprint-6) · [Sprint 7](Sprint-7)
 
 ---
 
@@ -62,7 +63,7 @@ Financial analysts spend hours manually digging through dozens of Excel models a
 
 **🎯 Objectives**
 - [Product Goal](Product-Goal)
-- [Sprint Goals](Sprint-Goals) — [Sprint 1](Sprint-1) · [Sprint 2](Sprint-2) · [Sprint 3](Sprint-3) · [Sprint 4](Sprint-4) · [Sprint 5](Sprint-5) · [Sprint 6](Sprint-6)
+- [Sprint Goals](Sprint-Goals) — [Sprint 1](Sprint-1) · [Sprint 2](Sprint-2) · [Sprint 3](Sprint-3) · [Sprint 4](Sprint-4) · [Sprint 5](Sprint-5) · [Sprint 6](Sprint-6) · [Sprint 7](Sprint-7)
 
 **📖 Documentation**
 - [Architecture](Architecture)
