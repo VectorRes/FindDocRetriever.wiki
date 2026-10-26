@@ -6,7 +6,7 @@ FinDoc Retriever is an assistant for financial documents. It reads Excel workboo
 
 ```mermaid
 flowchart TB
-    USER(["👤 User"])
+    USER(["User"])
 
     subgraph SYSTEM["FinDoc Retriever"]
         direction TB
@@ -80,15 +80,15 @@ The solid box is FinDoc Retriever itself. Everything in the dashed box is an **e
 
 ```mermaid
 flowchart TB
-    Q(["❓ User question"])
+    Q(["User question"])
 
     subgraph AGENT["QA agent"]
         direction TB
         R["1 · Retrieve<br/>find the relevant passages<br/>the user is allowed to see"]
-        T["2 · Triage 🤖<br/>is the answer in the passages?<br/>for which company and period?"]
+        T["2 · Triage (AI)<br/>is the answer in the passages?<br/>for which company and period?"]
         D{"Is the question<br/>ambiguous?"}
         C["Ask for clarification<br/>which company or period?"]
-        G["3 · Generate 🤖<br/>draft the answer from the passages,<br/>citing each one"]
+        G["3 · Generate (AI)<br/>draft the answer from the passages,<br/>citing each one"]
         V["4 · Verify<br/>remove statements without a source<br/>and figures not in their source"]
         S{"Anything<br/>reliable left?"}
         A["Answer<br/>with citations, confidence<br/>and warnings"]
@@ -112,7 +112,7 @@ flowchart TB
     style AGENT fill:#faf5ff,stroke:#6d28d9
 ```
 
-Orange steps (🤖) use the AI model (OpenAI); purple steps are done by FinDoc's own code. The AI only reads and writes text: **which documents it may see and whether its answer holds up are decided in code.**
+Orange steps, marked **(AI)**, use the AI model (OpenAI); purple steps are done by FinDoc's own code. The AI only reads and writes text: **which documents it may see and whether its answer holds up are decided in code.**
 
 1. **Retrieve** — finds the passages most relevant to the question, in English or Spanish, only among the documents the user's role allows, with the company the question names first.
 2. **Triage** — the AI reports whether the passages contain what was asked and for which companies and periods. If the question could mean several (e.g. revenue of two companies, or of two years), the agent **asks which one** instead of guessing.
