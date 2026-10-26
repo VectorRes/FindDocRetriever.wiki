@@ -20,36 +20,32 @@ flowchart TB
             QA["QA agent"]
             ANA["Financial analysis"]
             SYNC["Repository sync"]
-            ALL["all backend components"]
             ROUTER --> ING & RET & QA & ANA & SYNC
-            ING & RET & QA & ANA & SYNC ~~~ ALL
         end
 
         DB[("Database<br/>PostgreSQL + pgvector")]
     end
 
     subgraph EXTERNAL["External systems — outside FinDoc Retriever"]
-        direction LR
-        LLM["OpenAI<br/>AI model"]
-        REPO["SharePoint ·<br/>Google Drive"]
-        MON["Langfuse<br/>monitoring"]
+        direction TB
+        LLM["OpenAI — AI model<br/>used by Ingestion, Retrieval,<br/>QA agent, Financial analysis"]
+        REPO["SharePoint · Google Drive<br/>used by Repository sync"]
+        MON["Langfuse — monitoring<br/>used by QA agent, Financial<br/>analysis, Repository sync"]
     end
 
     USER --> FE
     FE --> ROUTER
-    ALL --> DB
-    ALL -.-> EXTERNAL
+    ING & RET & QA & ANA & SYNC --> DB
+    BACKEND -.-> EXTERNAL
 
     classDef fe fill:#dbeafe,stroke:#1e40af,color:#1e293b
     classDef api fill:#ccfbf1,stroke:#0f766e,color:#1e293b
     classDef svc fill:#ede9fe,stroke:#6d28d9,color:#1e293b
-    classDef band fill:#ddd6fe,stroke:#6d28d9,stroke-dasharray:3 3,color:#4c1d95
     classDef data fill:#e2e8f0,stroke:#334155,color:#1e293b
     classDef ext fill:#ffedd5,stroke:#c2410c,color:#1e293b
     class FE fe
     class ROUTER api
     class ING,RET,QA,ANA,SYNC svc
-    class ALL band
     class DB data
     class LLM,REPO,MON ext
     style SYSTEM fill:#ffffff,stroke:#334155,stroke-width:2px
@@ -57,7 +53,7 @@ flowchart TB
     style EXTERNAL fill:#fff7ed,stroke:#c2410c,stroke-width:2px,stroke-dasharray:6 4
 ```
 
-The solid box is FinDoc Retriever itself. The arrows leaving "all backend components" mean the backend's components, together, use the database and call the external systems in the dashed box, which are not part of FinDoc Retriever. Which component uses which external system is listed in the table below.
+The solid box is FinDoc Retriever itself; every backend component uses the database. The dashed box holds the **external systems**, which are not part of FinDoc Retriever; each one names the backend components that use it.
 
 ## Components
 
