@@ -5,15 +5,15 @@ FinDoc Retriever is an assistant for financial documents. It reads Excel workboo
 ## Architecture diagram
 
 ```mermaid
-flowchart TB
+flowchart LR
     USER(["User"])
 
     subgraph SYSTEM["FinDoc Retriever"]
-        direction TB
+        direction LR
         FE["Frontend<br/>React"]
 
         subgraph BACKEND["Backend"]
-            direction TB
+            direction LR
             ROUTER["API router<br/>FastAPI"]
             ING["Ingestion"]
             RET["Retrieval"]
@@ -27,16 +27,18 @@ flowchart TB
     end
 
     subgraph EXTERNAL["External systems — outside FinDoc Retriever"]
-        direction LR
+        direction TB
         LLM["OpenAI<br/>LLM · embeddings"]
-        REPO["SharePoint ·<br/>Google Drive"]
         MON["Langfuse<br/>monitoring"]
+        REPO["SharePoint ·<br/>Google Drive"]
     end
 
     USER --> FE
     FE --> ROUTER
-    ING & RET & QA & ANA & SYNC --> DB
-    BACKEND -.->|"calls"| EXTERNAL
+    BACKEND --> DB
+    ING & RET & QA & ANA -.-> LLM
+    QA & ANA & SYNC -.-> MON
+    SYNC -.->|"reads files"| REPO
 
     classDef fe fill:#dbeafe,stroke:#1e40af,color:#1e293b
     classDef api fill:#ccfbf1,stroke:#0f766e,color:#1e293b
@@ -53,7 +55,11 @@ flowchart TB
     style EXTERNAL fill:#fff7ed,stroke:#c2410c,stroke-width:2px,stroke-dasharray:6 4
 ```
 
-The solid box is FinDoc Retriever itself. Everything in the dashed box is an **external system** the backend calls; it is not part of FinDoc Retriever.
+The solid box is FinDoc Retriever itself; every backend component uses the database. The dashed box holds the **external systems**, which are not part of FinDoc Retriever; each dotted arrow shows which component uses which one:
+
+- **OpenAI** — Ingestion and Retrieval (embeddings for search), QA agent (drafting answers) and Financial analysis (finding figures in documents).
+- **Langfuse** — receives a trace of each answer, calculation and sync from the QA agent, Financial analysis and Repository sync.
+- **SharePoint · Google Drive** — only Repository sync reads files from them.
 
 ## Components
 
@@ -85,6 +91,7 @@ flowchart TB
     subgraph AGENT["QA agent"]
         direction TB
         R["1 · Retrieve<br/>find the relevant passages<br/>the user is allowed to see"]
+        F{"Any relevant<br/>passages?"}
         T["2 · Triage (AI)<br/>is the answer in the passages?<br/>for which company and period?"]
         D{"Is the question<br/>ambiguous?"}
         C["Ask for clarification<br/>which company or period?"]
@@ -95,11 +102,13 @@ flowchart TB
         N["No reliable answer<br/>+ suggested team to consult"]
     end
 
-    Q --> R --> T --> D
+    Q --> R --> F
+    F -->|"no: unrelated to<br/>the documents"| N
+    F -->|"yes"| T --> D
     D -->|"yes"| C
     D -->|"no"| G --> V --> S
     S -->|"yes"| A
-    S -->|"no"| N
+    S -->|"no: not in<br/>the documents"| N
 
     classDef step fill:#ede9fe,stroke:#6d28d9,color:#1e293b
     classDef llm fill:#ffedd5,stroke:#c2410c,color:#1e293b
@@ -114,12 +123,19 @@ flowchart TB
 
 Orange steps, marked **(AI)**, use the AI model (OpenAI); purple steps are done by FinDoc's own code. The AI only reads and writes text: **which documents it may see and whether its answer holds up are decided in code.**
 
-1. **Retrieve** — finds the passages most relevant to the question, in English or Spanish, only among the documents the user's role allows, with the company the question names first.
+1. **Retrieve** — finds the passages most relevant to the question, in English or Spanish, only among the documents the user's role allows, with the company the question names first. Passages below a minimum relevance are discarded.
 2. **Triage** — the AI reports whether the passages contain what was asked and for which companies and periods. If the question could mean several (e.g. revenue of two companies, or of two years), the agent **asks which one** instead of guessing.
 3. **Generate** — the AI drafts the answer using only those passages, citing the passage behind each statement.
 4. **Verify** — the code removes any statement without a valid citation and any figure that doesn't appear in its cited source, flags sources that disagree, and rates the answer's confidence (high, medium, low).
 
-The user then gets the answer with clickable citations to the exact page or cell, plus any warnings: draft or lower-ranked source, restricted information left out, low confidence. If nothing reliable is left, the agent says so — it never shows an unverified figure — and suggests the team to consult (Accounting, Tax, Treasury, FP&A…).
+**Questions the documents can't answer** end in "No reliable answer", by one of two paths:
+
+- **Unrelated to the documents** (e.g. "What's the weather tomorrow?"): no passage is relevant enough, so the agent stops right after Retrieve — the AI is not even called.
+- **On topic but not in the documents** (e.g. a company or a year that was never uploaded): the AI finds nothing that supports an answer, or Verify removes everything it drafted.
+
+In both cases the agent says so — it never shows an unverified figure — and suggests the team to consult (Accounting, Tax, Treasury, FP&A…). If the answer exists only in documents the user's role can't see, the agent also says that some information was restricted and left out.
+
+Otherwise the user gets the answer with clickable citations to the exact page or cell, plus any warnings: draft or lower-ranked source, restricted information left out, low confidence.
 
 ## Built-in safeguards
 
