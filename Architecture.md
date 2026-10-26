@@ -5,15 +5,15 @@ FinDoc Retriever is an assistant for financial documents. It reads Excel workboo
 ## Architecture diagram
 
 ```mermaid
-flowchart LR
+flowchart TB
     USER(["User"])
 
     subgraph SYSTEM["FinDoc Retriever"]
-        direction LR
+        direction TB
         FE["Frontend<br/>React"]
 
         subgraph BACKEND["Backend"]
-            direction LR
+            direction TB
             ROUTER["API router<br/>FastAPI"]
             ING["Ingestion"]
             RET["Retrieval"]
@@ -28,17 +28,15 @@ flowchart LR
 
     subgraph EXTERNAL["External systems — outside FinDoc Retriever"]
         direction TB
-        LLM["OpenAI<br/>LLM · embeddings"]
-        MON["Langfuse<br/>monitoring"]
-        REPO["SharePoint ·<br/>Google Drive"]
+        LLM["OpenAI — AI model<br/>used by Ingestion, Retrieval,<br/>QA agent, Financial analysis"]
+        REPO["SharePoint · Google Drive<br/>used by Repository sync"]
+        MON["Langfuse — monitoring<br/>used by QA agent, Financial<br/>analysis, Repository sync"]
     end
 
     USER --> FE
     FE --> ROUTER
-    BACKEND --> DB
-    ING & RET & QA & ANA -.-> LLM
-    QA & ANA & SYNC -.-> MON
-    SYNC -.->|"reads files"| REPO
+    ING & RET & QA & ANA & SYNC --> DB
+    BACKEND -.-> EXTERNAL
 
     classDef fe fill:#dbeafe,stroke:#1e40af,color:#1e293b
     classDef api fill:#ccfbf1,stroke:#0f766e,color:#1e293b
@@ -55,11 +53,7 @@ flowchart LR
     style EXTERNAL fill:#fff7ed,stroke:#c2410c,stroke-width:2px,stroke-dasharray:6 4
 ```
 
-The solid box is FinDoc Retriever itself; every backend component uses the database. The dashed box holds the **external systems**, which are not part of FinDoc Retriever; each dotted arrow shows which component uses which one:
-
-- **OpenAI** — Ingestion and Retrieval (embeddings for search), QA agent (drafting answers) and Financial analysis (finding figures in documents).
-- **Langfuse** — receives a trace of each answer, calculation and sync from the QA agent, Financial analysis and Repository sync.
-- **SharePoint · Google Drive** — only Repository sync reads files from them.
+The solid box is FinDoc Retriever itself; every backend component uses the database. The dashed box holds the **external systems**, which are not part of FinDoc Retriever; each one names the backend components that use it.
 
 ## Components
 
@@ -76,11 +70,11 @@ The solid box is FinDoc Retriever itself; every backend component uses the datab
 
 ## External systems
 
-| System | Used for |
-|---|---|
-| **OpenAI** | The language model that drafts answers and extracts figures, and the embeddings used to search. |
-| **SharePoint · Google Drive** | The company's document repositories, connected by signing in with a Microsoft or Google account. |
-| **Langfuse** | Monitoring: records each step of every answer so wrong or slow answers can be investigated. |
+| System | Used by | For |
+|---|---|---|
+| **OpenAI** | Ingestion, Retrieval, QA agent, Financial analysis | The language model that drafts answers and finds figures in documents, and the embeddings used to search. |
+| **SharePoint · Google Drive** | Repository sync | The company's document repositories, connected by signing in with a Microsoft or Google account. |
+| **Langfuse** | QA agent, Financial analysis, Repository sync | Monitoring: records each step of every answer, calculation and sync so problems can be investigated. |
 
 ## How the QA agent works
 
