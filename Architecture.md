@@ -4,47 +4,42 @@ FinDoc Retriever is an assistant for the finance team. It reads the company's fi
 
 ## The big picture
 
+## The big picture
+
 ```mermaid
-flowchart LR
-    PEOPLE(["👥 Finance team<br/>analysts · reviewers · admins"])
-    REPOS["📁 Company repositories<br/>SharePoint · Google Drive"]
+flowchart TB
+    USERS(["<b>👥 USERS</b><br/>finance analysts · reviewers · administrators"])
 
-    subgraph APP["FinDoc Retriever"]
-        direction TB
-        UI["🖥️ Web app<br/>Chat · Compare · Ratios · Dashboard<br/>Repositories · Documents · Audit"]
-        subgraph CORE["Behind the screen"]
-            direction TB
-            READ["📥 Reads documents<br/>Excel & PDF, uploaded or synced"]
-            FIND["🔎 Finds the relevant passages"]
-            ANSWER["💬 Writes answers with citations"]
-            CALC["🧮 Calculates figures & ratios"]
-        end
-        GUARD["🛡️ Safeguards<br/>who can see what · approved versions<br/>most trusted sources first · audit trail"]
-        STORE[("🗄️ Document library<br/>original files · searchable index · history")]
-    end
+    FE["<b>🖥️ FRONTEND</b><br/><i>the web page people use</i><br/><br/>Chat · Compare · Ratios · Dashboard<br/>Documents · Repositories · Audit"]
 
-    AI["🤖 AI model<br/>OpenAI"]
-    MON["📈 Monitoring<br/>Langfuse"]
+    BE["<b>⚙️ BACKEND</b><br/><i>the server that does the work</i><br/><br/>reads documents · searches them<br/>writes answers with citations · calculates ratios<br/>controls who can see what"]
 
-    PEOPLE -->|"ask · compare · review"| UI
-    UI --> CORE
-    REPOS -->|"new and edited files,<br/>access changes"| READ
-    CORE --- GUARD
-    GUARD --- STORE
-    CORE -.->|"understands and writes text"| AI
-    CORE -.->|"records each step for debugging"| MON
+    DB[("<b>🗄️ DATABASE</b><br/><i>where everything is kept</i><br/><br/>documents · search index<br/>history · audit log")]
 
-    classDef people fill:#dbeafe,stroke:#1e40af,color:#1e293b
-    classDef app fill:#ede9fe,stroke:#6d28d9,color:#1e293b
-    classDef guard fill:#ffe4e6,stroke:#be123c,color:#1e293b
-    classDef data fill:#e2e8f0,stroke:#334155,color:#1e293b
-    classDef ext fill:#ffedd5,stroke:#c2410c,color:#1e293b
-    class PEOPLE people
-    class UI,READ,FIND,ANSWER,CALC app
-    class GUARD guard
-    class STORE data
-    class REPOS,AI,MON ext
+    AI["<b>🤖 OpenAI</b><br/><i>outside service</i><br/>the AI model"]
+    REPOS["<b>📁 SharePoint · Google Drive</b><br/><i>outside service</i><br/>the company's folders"]
+    MON["<b>📈 Langfuse</b><br/><i>outside service</i><br/>monitoring"]
+
+    USERS -->|"use it in the browser"| FE
+    FE -->|"sends each request"| BE
+    BE -->|"saves and reads"| DB
+    BE -.->|"asks it to read and write text"| AI
+    REPOS -.->|"new and edited files"| BE
+    BE -.->|"records each step"| MON
+
+    classDef users fill:#fef9c3,stroke:#a16207,stroke-width:2px,color:#1e293b
+    classDef fe fill:#dbeafe,stroke:#1e40af,stroke-width:2px,color:#1e293b
+    classDef be fill:#ede9fe,stroke:#6d28d9,stroke-width:2px,color:#1e293b
+    classDef db fill:#e2e8f0,stroke:#334155,stroke-width:2px,color:#1e293b
+    classDef ext fill:#fff7ed,stroke:#c2410c,stroke-width:1px,stroke-dasharray:5 5,color:#1e293b
+    class USERS users
+    class FE fe
+    class BE be
+    class DB db
+    class AI,REPOS,MON ext
 ```
+
+Read it from top to bottom: people use the **frontend** (the web page), which sends every request to the **backend** (the server that does the work), which keeps everything in the **database**. The dashed boxes are **outside services** the backend relies on: OpenAI writes the text, SharePoint and Google Drive supply documents automatically, and Langfuse records each step so problems can be investigated.
 
 Solid arrows are what people and documents do; dotted arrows are outside services FinDoc relies on.
 
