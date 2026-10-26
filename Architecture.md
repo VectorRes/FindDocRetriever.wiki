@@ -76,13 +76,50 @@ The solid box is FinDoc Retriever itself. Everything in the dashed box is an **e
 | **SharePoint · Google Drive** | The company's document repositories, connected by signing in with a Microsoft or Google account. |
 | **Langfuse** | Monitoring: records each step of every answer so wrong or slow answers can be investigated. |
 
-## How a question is answered
+## How the QA agent works
 
-1. The user asks a question in the frontend.
-2. The API router passes it to the QA agent.
-3. Retrieval finds the relevant pieces the user is allowed to see.
-4. The QA agent asks OpenAI to draft an answer from those pieces only, then verifies every statement and figure against its source.
-5. The user gets the answer with citations to the exact page or cell, plus any warnings (draft or lower-ranked source, restricted information, low confidence).
+```mermaid
+flowchart TB
+    Q(["❓ User question"])
+
+    subgraph AGENT["QA agent"]
+        direction TB
+        R["1 · Retrieve<br/>find the relevant passages<br/>the user is allowed to see"]
+        T["2 · Triage 🤖<br/>is the answer in the passages?<br/>for which company and period?"]
+        D{"Is the question<br/>ambiguous?"}
+        C["Ask for clarification<br/>which company or period?"]
+        G["3 · Generate 🤖<br/>draft the answer from the passages,<br/>citing each one"]
+        V["4 · Verify<br/>remove statements without a source<br/>and figures not in their source"]
+        S{"Anything<br/>reliable left?"}
+        A["Answer<br/>with citations, confidence<br/>and warnings"]
+        N["No reliable answer<br/>+ suggested team to consult"]
+    end
+
+    Q --> R --> T --> D
+    D -->|"yes"| C
+    D -->|"no"| G --> V --> S
+    S -->|"yes"| A
+    S -->|"no"| N
+
+    classDef step fill:#ede9fe,stroke:#6d28d9,color:#1e293b
+    classDef llm fill:#ffedd5,stroke:#c2410c,color:#1e293b
+    classDef out fill:#dcfce7,stroke:#15803d,color:#1e293b
+    classDef warn fill:#fef9c3,stroke:#a16207,color:#1e293b
+    class R,V step
+    class T,G llm
+    class A out
+    class C,N warn
+    style AGENT fill:#faf5ff,stroke:#6d28d9
+```
+
+Orange steps (🤖) use the AI model (OpenAI); purple steps are done by FinDoc's own code. The AI only reads and writes text: **which documents it may see and whether its answer holds up are decided in code.**
+
+1. **Retrieve** — finds the passages most relevant to the question, in English or Spanish, only among the documents the user's role allows, with the company the question names first.
+2. **Triage** — the AI reports whether the passages contain what was asked and for which companies and periods. If the question could mean several (e.g. revenue of two companies, or of two years), the agent **asks which one** instead of guessing.
+3. **Generate** — the AI drafts the answer using only those passages, citing the passage behind each statement.
+4. **Verify** — the code removes any statement without a valid citation and any figure that doesn't appear in its cited source, flags sources that disagree, and rates the answer's confidence (high, medium, low).
+
+The user then gets the answer with clickable citations to the exact page or cell, plus any warnings: draft or lower-ranked source, restricted information left out, low confidence. If nothing reliable is left, the agent says so — it never shows an unverified figure — and suggests the team to consult (Accounting, Tax, Treasury, FP&A…).
 
 ## Built-in safeguards
 
@@ -99,7 +136,7 @@ The solid box is FinDoc Retriever itself. Everything in the dashed box is an **e
 | API router | `backend/app/main.py`, `backend/app/api/` |
 | Ingestion | `backend/app/ingestion/` |
 | Retrieval | `backend/app/retrieval/` |
-| QA agent | `backend/app/qa/` |
+| QA agent | `backend/app/qa/` (the agent itself is a LangGraph graph in `graph.py`) |
 | Financial analysis | `backend/app/figures/`, `backend/app/ratios/`, `backend/app/dashboard/` |
 | Repository sync | `backend/app/sync/` |
 | Database | `backend/app/db/` (models and migrations) |
