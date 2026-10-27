@@ -14,7 +14,7 @@ Financial analysts spend hours manually digging through dozens of Excel models a
 
 ## Product Goal
 
-> Establish FinDoc Retriever as the trusted single point of access to an organization's financial documents: a platform where financial analysts can ask questions in natural language across every Excel workbook and PDF report uploaded to the system and receive accurate, fully-cited answers — verifiable against the original source in seconds — grounded in the current approved source of truth, respecting confidentiality and access boundaries, and reachable through the tools (SharePoint, Google Drive, ERP/EPM, corporate SSO) analysts already work in every day.
+> Establish FinDoc Retriever as the trusted single point of access to an organization's financial documents: a platform where analysts can query reports in natural language across multiple sources, receiving instant, fully-cited answers grounded in approved data while strictly respecting confidentiality and access boundaries.
 
 📄 Full detail: [Product Goal](Product-Goal)
 
